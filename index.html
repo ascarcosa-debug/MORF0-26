@@ -1320,7 +1320,7 @@ $('#mhide').onclick=()=>mpn.hidden=true;
 $('#mopen').onclick=()=>{$('#sheet').hidden=true;$('#menu').setAttribute('aria-pressed',false);$('#ora').hidden=true;mpn.hidden=false;if(!MAP.on)$('#mpon').click()};
 
 /* Sin conexión y actualizaciones */
-const APP_VERSION='Morf v27 · 2026-12-30';let OFFREADY=false;
+const APP_VERSION='Morf v28 · 2026-12-31';let OFFREADY=false;
 function offSet(t){$('#offst').textContent=t}
 function offTxt(){return 'Versión '+APP_VERSION+' · '+(navigator.onLine?'en línea':'sin conexión')+(OFFREADY?' · modo sin conexión listo ✔':'')}
 async function offInit(){
@@ -1573,8 +1573,7 @@ disp();try{screen.addEventListener('change',disp)}catch(e){}
    parámetros libres para la app futura. */
 const RZ=(()=>{const K='rzbridge';let S={on:false,name:'resonarium',token:'',origins:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
  const OKO=x=>typeof x==='string'&&/^(https:\/\/[^\/\s*]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(x);S.origins=(Array.isArray(S.origins)?S.origins:[]).filter(OKO);let RLT=0,RLN=0;
- try{if(new URLSearchParams(location.search).get('bridge')==='1')S.on=true}catch(e){}
- const save=()=>{try{localStorage.setItem(K,JSON.stringify({on:S.on,name:S.name,token:S.token,origins:S.origins}))}catch(e){}};let bc=null;
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify({on:S.on,name:S.name,token:S.token,origins:S.origins}))}catch(e){}};let bc=null;
  const manifest={rz:1,app:'morf',version:25,events:['hello','state','note','level'],commands:['ping','getState','setScene','toggleScene','setPalette','note','setFreq','setExt']};
  const ext={get:k=>{try{return JSON.parse(localStorage.getItem('rzext.'+k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('rzext.'+k,JSON.stringify(v))}catch(e){}}};
  function emit(m){if(!S.on)return;m.rz=1;m.app=manifest.app;try{bc&&bc.postMessage(m)}catch(e){}
@@ -1594,7 +1593,7 @@ const RZ=(()=>{const K='rzbridge';let S={on:false,name:'resonarium',token:'',ori
  setInterval(()=>{if(S.on&&typeof bands==='object'){const l={};for(const k in bands)l[k]=+(+bands[k]||0).toFixed(3);emit({type:'level',l})}},66);
  setInterval(()=>S.on&&emit(state()),1500);
  const pb=document.querySelector('#p7 .pb');if(pb){const d=document.createElement('details');
-  d.innerHTML='<summary>Puente con otras apps</summary><div class="chips"><button id="rzon" aria-pressed="'+S.on+'">Puente activo</button></div><div class="chips"><input id="rzn" placeholder="Canal" maxlength="24"><input id="rzt" placeholder="Clave compartida" maxlength="40"></div><div class="chips"><input id="rzo" placeholder="Orígenes permitidos, separados por coma"></div><p class="note">Deja que otra app tuya reciba notas y niveles de esta y la controle. Sin clave, cualquier app del mismo sitio puede dar órdenes.</p>';
+  d.innerHTML='<summary>Puente con otras apps</summary><div class="chips"><button id="rzon" aria-pressed="'+(S.on===true)+'">Puente activo</button></div><div class="chips"><input id="rzn" placeholder="Canal" maxlength="24"><input id="rzt" placeholder="Clave compartida" maxlength="40"></div><div class="chips"><input id="rzo" placeholder="Orígenes permitidos, separados por coma"></div><p class="note">Deja que otra app tuya reciba notas y niveles de esta y la controle. Sin clave, cualquier app del mismo sitio puede dar órdenes.</p>';
   pb.append(d);const q=i=>d.querySelector('#'+i);q('rzn').value=S.name;q('rzt').value=S.token;q('rzo').value=S.origins.join(',');
   q('rzon').onclick=e=>{S.on=!S.on;e.target.setAttribute('aria-pressed',S.on);save();open()};
   [['rzn',v=>S.name=v.trim()||'resonarium'],['rzt',v=>S.token=v.trim()],['rzo',v=>S.origins=v.split(',').map(x=>x.trim()).filter(OKO)]].forEach(([i,f])=>q(i).onchange=e=>{f(e.target.value);save();open()})}
@@ -1611,7 +1610,7 @@ function bloomPost(){if(!BLM.on||BLM.k<=0||P.eco||(!LOCK&&((BLM.nq&&AQD)||(BLM.n
  MX.save();MX.globalCompositeOperation='lighter';MX.globalAlpha=Math.min(1,BLM.k*(1+(bands.b||0)*.8));MX.imageSmoothingEnabled=true;MX.drawImage(c,0,0,w,h);MX.restore()}
 {const _r=render;render=function(t,dt){_r(t,dt);bloomPost()}}
 {const pb=document.querySelector('#p7 .pb');if(pb){const d=document.createElement('details');
- d.innerHTML='<summary>Calidad visual y rendimiento</summary><div class="chips"><button id="blon" aria-pressed="'+BLM.on+'">Brillo (bloom)</button></div><div class="chips"><button id="blnq" aria-pressed="'+BLM.nq+'">Quitar brillo si la app baja la calidad</button><button id="blns" aria-pressed="'+BLM.ns+'">Quitar brillo en silencio</button></div><div class="chips"><input id="blk" type="range" min="0" max="1" step="0.05" value="'+BLM.k+'"></div><p class="note">Suma un resplandor a toda la imagen y mezcla mejor los efectos apilados. Si la tablet va lenta, apágalo. En modo eco el brillo se quita siempre; las otras dos situaciones las eliges tú.</p>'+CALX;{const rd=[...pb.querySelectorAll('details')].find(x=>{const m=x.querySelector('summary');return m&&m.textContent==='Rendimiento'});if(rd){const kids=[...rd.children].filter(c=>c.tagName!=='SUMMARY');const sm=d.querySelector('summary');kids.reverse().forEach(c=>sm.after(c));rd.replaceWith(d)}else pb.append(d)}
+ d.innerHTML='<summary>Calidad visual y rendimiento</summary><div class="chips"><button id="blon" aria-pressed="'+(BLM.on===true)+'">Brillo (bloom)</button></div><div class="chips"><button id="blnq" aria-pressed="'+(BLM.nq===true)+'">Quitar brillo si la app baja la calidad</button><button id="blns" aria-pressed="'+(BLM.ns===true)+'">Quitar brillo en silencio</button></div><div class="chips"><input id="blk" type="range" min="0" max="1" step="0.05" value="'+BLM.k+'"></div><p class="note">Suma un resplandor a toda la imagen y mezcla mejor los efectos apilados. Si la tablet va lenta, apágalo. En modo eco el brillo se quita siempre; las otras dos situaciones las eliges tú.</p>'+CALX;{const rd=[...pb.querySelectorAll('details')].find(x=>{const m=x.querySelector('summary');return m&&m.textContent==='Rendimiento'});if(rd){const kids=[...rd.children].filter(c=>c.tagName!=='SUMMARY');const sm=d.querySelector('summary');kids.reverse().forEach(c=>sm.after(c));rd.replaceWith(d)}else pb.append(d)}
  const sv=()=>{try{localStorage.setItem('rzbl',JSON.stringify({on:BLM.on,k:BLM.k,nq:BLM.nq,ns:BLM.ns}))}catch(e){}};
  d.querySelector('#blon').onclick=e=>{BLM.on=!BLM.on;e.target.setAttribute('aria-pressed',BLM.on);sv()};d.querySelector('#blk').oninput=e=>{BLM.k=+e.target.value;sv()};
  d.querySelector('#blnq').onclick=e=>{BLM.nq=!BLM.nq;e.target.setAttribute('aria-pressed',BLM.nq);sv()};d.querySelector('#blns').onclick=e=>{BLM.ns=!BLM.ns;e.target.setAttribute('aria-pressed',BLM.ns);sv()};
@@ -1849,7 +1848,7 @@ const MORF=(()=>{
  const CMT={on:false,n:0,t:0};
  $('#offst').addEventListener('click',()=>{const n=Date.now();if(n-CMT.t>4000)CMT.n=0;CMT.t=n;if(++CMT.n>=7){CMT.on=true;cmVer()}});
  async function kdf(pw,salt,it){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
- async function wrap(raw,pw,pub){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=250000,k=await kdf(pw,salt,it);return{v:1,it,s:b64(salt),i:b64(iv),k:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw))),pub,cr:new Date().toISOString()}}
+ async function wrap(raw,pw,pub){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=600000,k=await kdf(pw,salt,it);return{v:1,it,s:b64(salt),i:b64(iv),k:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw))),pub,cr:new Date().toISOString()}}
  async function unwrap(m,pw){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(m.i)},await kdf(pw,ub64(m.s),m.it),ub64(m.k)))}
  const impPriv=raw=>crypto.subtle.importKey('pkcs8',raw,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
  function bloquea(){if(MK.raw)MK.raw.fill(0);MK.raw=null;MK.priv=null;clearTimeout(MK.tm)}

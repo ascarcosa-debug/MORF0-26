@@ -2,6 +2,18 @@
 
 Esta carpeta es plana (sin subcarpetas) a propósito: se sube completa desde la tablet.
 
+## v28: revisión de seguridad (31 de diciembre de 2026)
+Morf no tiene servidor, base de datos, cuentas ni /admin.
+- API keys: no hay ninguna en el código.
+- RLS, inyección SQL y rate limiting de servidor: no aplican. Si algún día se agrega backend, hay que hacerlos ahí.
+- Control maestro y licencias: se validan en el dispositivo y alguien con conocimientos puede saltarlos. LIC_PUB está vacío. Para vender, usar los cobros y códigos de Google Play.
+- Corregido: una copia de seguridad alterada podía insertar código (claves rzbl). Ahora solo se aceptan valores verdadero o falso en esos botones.
+- Corregido: proteger-app.html guardaba la contraseña en sessionStorage. Ya no la guarda (se pide al recargar). PBKDF2 sube a 600000; hay que volver a cifrar para aprovecharlo.
+- El puente entre apps ya no se enciende con ?bridge=1.
+- Clave maestra nueva con PBKDF2 600000 (las anteriores siguen abriendo).
+- Aviso de privacidad ampliado según la LFPDPPP (DOF 20-03-2025). No se agregó casilla porque la app no recaba datos personales. Faltan domicilio y correo. En la nota de los códigos no escribir nombres de clientes.
+- .gitignore agregado. El historial de GitHub no se pudo revisar (los zip no traen .git). Subir archivos por la web de GitHub no respeta .gitignore.
+
 ## v27 (30 de diciembre de 2026)
 Pedido: la calidad seguía fallando, el retraso se cambiaba solo, no se podían usar botones ni efectos con el video en pantalla completa; agregar cinta de Möbius y cinturones de Dirac; aguantar un show largo.
 
