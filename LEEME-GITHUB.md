@@ -2,6 +2,16 @@
 
 Esta carpeta es plana (sin subcarpetas) a propósito: se sube completa desde la tablet.
 
+## v27 (30 de diciembre de 2026)
+Pedido: la calidad seguía fallando, el retraso se cambiaba solo, no se podían usar botones ni efectos con el video en pantalla completa; agregar cinta de Möbius y cinturones de Dirac; aguantar un show largo.
+
+- Causa del retraso: `autoAudio()` corría cada 3 s y sobrescribía el control. Ahora es manual por defecto y se guarda (`morf.aud`). Nuevo control "Rapidez de reacción".
+- Causa del video: el `<video>` dentro del panel tapaba el lienzo y los botones. En pantalla completa pasa a `body` y `#stage` se mezcla encima.
+- Calidad Máxima usa el lienzo completo también sin mapeo. Opción "30 fps estables (show)". Recuperación si se pierde WebGL. Un efecto que falle ya no detiene a los demás.
+- Efectos `r` (Möbius) y `z` (Dirac). Sin límite de 6 capas (18). Mapeo dibuja hasta 24 combinaciones.
+- Probado en Chromium sin pantalla: sintaxis, efectos nuevos, retardo que se conserva, 18 capas sin errores, video con botones y efectos encima, salida del video.
+- Sin probar: tablet, sesión larga, temperatura, batería, proyector.
+
 ## Novedades de la v26
 - Oramics: las teclas tocan su propia nota (hasta 12), con fuerza, rueda de tono, modulación y pedal. Más controles asignables.
 - Visuales que siguen notas y reloj MIDI, sin micrófono. Tempo manual y por toques.

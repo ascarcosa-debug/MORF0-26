@@ -141,6 +141,8 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
 .pn.bk{z-index:30!important}
 .pn.fr{z-index:36}
 #ora.pn,#map.pn{overflow-y:auto!important}#ora #oc{flex:1 0 170px}#map #mc2{flex:0 0 140px}#map.big #mc2{flex:1 0 220px}#map #mslist{flex:0 0 auto;overflow:visible;max-height:none}#mslist details details{margin-left:8px}#ora .tb,#map .note{flex:0 0 auto}
+body.bigv #au{z-index:2}body.bigv:not(.nm) :is(#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8,#b9){z-index:40!important}body.bigv:not(.nm) .pn{z-index:39!important}
+body.ovfx #stage{z-index:3;background:transparent;mix-blend-mode:screen;pointer-events:none}body.ovfx #cv{opacity:var(--vo,.7);mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -153,8 +155,8 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
  <p class="note">⚠ El mapeo de video exige más al equipo: la imagen puede perder calidad o fluidez y, con micrófono, la reacción al sonido llega con retraso. Antes de una función, pruébalo en el mismo equipo.</p><p class="note" id="mapq"></p>
 </div>
 <div id="mdot" hidden>MIDI</div>
-<div class="pn r" id="p1" hidden><div class="pt"><span>Efectos</span><span class="oh"><button class="px" data-x="b1" aria-label="Cerrar">×</button></span></div><div class="pb"><div class="chips" id="scenes"><button data-s="k" aria-pressed="true">Caleidoscopio</button><button data-s="s" aria-pressed="false">Humo</button><button data-s="f" aria-pressed="false">Fuego</button><button data-s="n" aria-pressed="false">Nebulosa</button><button data-s="u" aria-pressed="false">Fluido</button><button data-s="p" aria-pressed="false">Psicodelia</button><button data-s="c" aria-pressed="false">Chladni</button><button data-s="m" aria-pressed="false">Material</button><button data-s="l" aria-pressed="false">Láser</button><button data-s="b" aria-pressed="false">No newtoniano</button><button data-s="h" aria-pressed="false">Schlieren</button><button data-s="o" aria-pressed="false">Osciloscopio</button><button data-s="g" aria-pressed="false">Glitch</button><button data-s="v" aria-pressed="false">Lava</button><button data-s="i" aria-pressed="false">Isolíneas</button><button data-s="x" aria-pressed="false">Estiramiento</button></div>
-    <p class="note" id="lnote">Toca para sumar o quitar efectos (hasta 6 a la vez).</p>
+<div class="pn r" id="p1" hidden><div class="pt"><span>Efectos</span><span class="oh"><button class="px" data-x="b1" aria-label="Cerrar">×</button></span></div><div class="pb"><div class="chips" id="scenes"><button data-s="r" aria-pressed="false">Cinta de Möbius</button><button data-s="z" aria-pressed="false">Cinturones de Dirac</button><button data-s="k" aria-pressed="true">Caleidoscopio</button><button data-s="s" aria-pressed="false">Humo</button><button data-s="f" aria-pressed="false">Fuego</button><button data-s="n" aria-pressed="false">Nebulosa</button><button data-s="u" aria-pressed="false">Fluido</button><button data-s="p" aria-pressed="false">Psicodelia</button><button data-s="c" aria-pressed="false">Chladni</button><button data-s="m" aria-pressed="false">Material</button><button data-s="l" aria-pressed="false">Láser</button><button data-s="b" aria-pressed="false">No newtoniano</button><button data-s="h" aria-pressed="false">Schlieren</button><button data-s="o" aria-pressed="false">Osciloscopio</button><button data-s="g" aria-pressed="false">Glitch</button><button data-s="v" aria-pressed="false">Lava</button><button data-s="i" aria-pressed="false">Isolíneas</button><button data-s="x" aria-pressed="false">Estiramiento</button></div>
+    <p class="note" id="lnote">Toca para sumar o quitar efectos (puedes usar todos; con más de 4 puede ir lenta).</p>
     <p class="note">Capa en edición</p><div class="chips" id="lsel"></div>
     <div class="row"><span>Opacidad</span><input id="lop" type="range" min="0" max="1" step="0.05" value="1"><output>1</output></div>
     <div class="row"><span>Centro X</span><input id="lx" type="range" min="0" max="1" step="0.01" value="0.5"><output>0.5</output></div>
@@ -220,7 +222,7 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
     <p class="note">En el paquete descargable (PWA) todo se guarda en el dispositivo y funciona sin internet. Cuando hay conexión, la app se renueva sola.</p>
   </details><details><summary>Rendimiento</summary>
     <div class="chips"><button data-q="0.5">Baja</button><button data-q="0.75" class="on">Media</button><button data-q="1">Alta</button></div>
-    <p class="note">Calidad de capas y mapeo</p><div class="chips"><button data-mq="1">Máxima</button><button data-mq="0.75">Equilibrada</button><button data-mq="0.5">Ligera</button></div>
+    <p class="note">Calidad de capas y mapeo</p><div class="chips"><button id="f30" aria-pressed="false">30 fps estables (show)</button></div><div class="chips"><button data-mq="1">Máxima</button><button data-mq="0.75">Equilibrada</button><button data-mq="0.5">Ligera</button></div>
     <p class="note">⚠ Máxima dibuja cada efecto a tamaño completo, también con varias capas o con mapeo. Gasta más batería, calienta el equipo y puede ir lenta. Si pasa, elige Equilibrada o usa menos efectos.</p>
     <div class="chips"><button id="eco" aria-pressed="false">Ahorro de batería (30 fps)</button><button id="autoq" aria-pressed="true">Avisar si va lenta</button></div>
     <div class="chips"><button id="lockb" aria-pressed="true">Nada cambia solo</button><button id="wkb" aria-pressed="true">Pantalla siempre encendida</button></div>
@@ -269,7 +271,7 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
 <p class="note" id="aoutdet">Detectando…</p>
 <div class="chips"><button data-ap="spk" class="on">Bocinas</button><button data-ap="wire">Audífonos con cable</button><button data-ap="bt">Bluetooth</button><button data-ap="usb">Interfaz USB</button></div>
 <p class="note" id="aptip">Bocinas: el micrófono capta el sonido del ambiente. Funciona sin audífonos; si hay eco, baja el volumen.</p>
-<div class="row"><span>Retardo (ms)</span><input id="adel" type="range" min="0" max="600" step="10" value="0"><output>0</output></div>
+<div class="row"><span>Retardo (ms)</span><input id="adel" type="range" min="0" max="600" step="10" value="0"><output>0</output></div><div class="row"><span>Rapidez de reacción</span><input id="atk" type="range" min="0.1" max="1" step="0.05" value="0.75"><output>0.75</output></div>
 <select id="aout" aria-label="Salida de audio"><option value="">Salida del sistema</option></select>
 <p class="note" id="aoutn"></p></details><details><summary>Notas y MIDI</summary><p class="note">Visuales al ritmo del sintetizador o controlador (funciona con audífonos, sin micrófono).</p><div class="chips"><button id="mron" aria-pressed="true">Reaccionar a MIDI</button><button id="mrman" aria-pressed="false">Tempo manual</button><button id="mrtap">Marcar tempo</button></div><div class="row"><span>Fuerza MIDI</span><input id="mramt" type="range" min="0.2" max="2" step="0.1"><output></output></div><div class="row"><span>BPM</span><input id="mrbpm" type="range" min="40" max="240" step="1"><output></output></div><div class="row" style="grid-template-columns:1fr"><select id="mrport" aria-label="Puerto MIDI"></select></div><p class="note" id="mrst"></p><p class="note">⚠ Con micrófono la imagen llega con algo de retraso, más aún con mapeo de video o Bluetooth.</p><div class="chips"><button id="midi">Conectar MIDI</button><button id="opencn">Colores de notas…</button></div><p class="note" id="mstat">Toca una nota para probar su color, o conecta tu teclado.</p><p class="note">La nota modifica</p>
     <div class="chips"><button id="mi" aria-pressed="true">Intensidad</button><button id="ms" aria-pressed="false">Simetrías</button><button id="mg" aria-pressed="false">Sensibilidad</button></div>
@@ -313,7 +315,7 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
 
 <h3>1. Empieza en un minuto</h3>
 <ol>
-<li>Toca el círculo de la <b>estrella</b> (Efectos) y elige un efecto. Puedes sumar hasta 6 a la vez.</li>
+<li>Toca el círculo de la <b>estrella</b> (Efectos) y elige un efecto. Puedes sumar todos; con más de 4 la tablet puede ir lenta.</li>
 <li>Toca el círculo de colores (arriba a la izquierda) para cambiar paleta, fondo y tonos.</li>
 <li>Abajo a la derecha, el botón de <b>teclas de piano</b> abre Audio y MIDI: pulsa "Micrófono" para que el sonido mueva la imagen, o "Conectar MIDI" para tu teclado.</li>
 <li>Para usarla junto a otra app (por ejemplo G-Stomper), ponla en pantalla dividida o en vista emergente.</li>
@@ -423,7 +425,13 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
 <p><b>Por audio:</b> para que reaccione al sonido real del sintetizador, lleva su salida a una interfaz de audio USB y elígela en "Entrada de audio". El cable directo a la entrada de audífonos de la tablet necesita un adaptador con entrada de micrófono o línea.</p>
 <p><b>Puertos:</b> algunos teclados abren varios puertos MIDI. Si notas notas dobladas o controles raros, elige uno solo en la lista de puertos.</p>
 <p><b>Ventana flotante:</b> la reacción por MIDI y por reloj no depende del micrófono. Android puede silenciar el micrófono cuando usas otra app; Morf no puede impedirlo y lo anota en el registro de avisos.</p>
+<h3>Novedades para un show (v27)</h3>
+<p><b>Retraso:</b> "Retardo" solo cambia cuando tú lo mueves. "Rapidez de reacción" en alto responde antes; en bajo se ve más suave. El retraso propio del micrófono no se puede quitar.</p>
+<p><b>Video en pantalla completa:</b> los botones quedan encima; abre Efectos o Color y "Efectos" en la barra muestra las capas sobre el video.</p>
+<p><b>Estabilidad:</b> en Ajustes usa calidad Máxima y "30 fps estables". Morf no baja la calidad solo. Usar todos los efectos a la vez hace que vaya lenta; para un show, de 2 a 4.</p>
+<p><b>Efectos nuevos:</b> Cinta de Möbius (una sola cara) y Cinturones de Dirac (seis cintas unidas a un cubo que gira sin enredarse).</p>
 <h3>Glosario</h3>
+<dl><dt>Cinta de Möbius</dt><dd>Superficie de una sola cara y un solo borde.</dd><dt>Cinturón de Dirac</dt><dd>Demostración de que un giro de 720° permite desenredar cintas atadas a un objeto.</dd><dt>FPS ◇</dt><dd>Cuadros por segundo.</dd></dl>
 <p class="note">Las definiciones siguen el sentido de las del Diccionario de la lengua española (RAE), redactadas con palabras propias. ◇ marca términos técnicos o extranjeros con definición propia. Para el texto oficial consulta dle.rae.es.</p>
 <dl>
 <dt>BPM ◇</dt><dd>Pulsos por minuto; mide la velocidad de la música.</dd>
@@ -590,7 +598,7 @@ $('#file').onchange=e=>{const fs=Array.from(e.target.files);if(!fs.length)return
  $('#plsh').onclick=e=>{PL.sh=!PL.sh;e.target.setAttribute('aria-pressed',PL.sh)};$('#plrp').onclick=e=>{PL.rp=(PL.rp+1)%3;e.target.textContent='Repetir: '+['no','todo','una'][PL.rp]};
  try{navigator.mediaSession.setActionHandler('previoustrack',()=>{if(!pipFx(-1))plNext(-1)});navigator.mediaSession.setActionHandler('nexttrack',()=>{if(!pipFx(1))plNext(1)})}catch(e){}}
 function readAudio(t){P.ne*=.95;P.ib*=.93;let b,m,h,cent=0;if((AU())&&an){an.getByteFrequencyData(data);const av=(a,z)=>{let s=0;for(let i=a;i<z;i++)s+=data[i];return s/(z-a)/255};b=av(1,12);m=av(12,60);h=av(60,300);let sw=0,sd=0,pk=2;for(let i=1;i<300;i++){sw+=i*data[i];sd+=data[i];if(data[i]>data[pk])pk=i}cent=sd?sw/sd/300:0;if(data[pk]>60)P.pk+=(pk*AC.sampleRate/an.fftSize-P.pk)*.2}else{b=.3+.25*Math.sin(t*.0011);m=.3+.2*Math.sin(t*.0017+1);h=.25+.15*Math.sin(t*.0023+2)}
- if(AU())genreStep(t,b,m,h,cent);AUL=Math.max(b,m,h);AGL+=(AUL-AGL)*.02;AGM=(AUTOG&&AU())?clampN(.3/(AGL+.02),1,8):1;b*=AGM;m*=AGM;h*=AGM;if(!(AOAUTO&&src&&src!==fileNode))[b,m,h]=ADL(t,b,m,h);const sm=(k,x)=>{x=Math.min(1.5,x*P.gain);bands[k]+=(x-bands[k])*(x>bands[k]?.75:.28)};sm('b',b);sm('m',m);sm('h',h)}
+ if(AU())genreStep(t,b,m,h,cent);AUL=Math.max(b,m,h);AGL+=(AUL-AGL)*.02;AGM=(AUTOG&&AU())?clampN(.3/(AGL+.02),1,8):1;b*=AGM;m*=AGM;h*=AGM;if(!(AOAUTO&&src&&src!==fileNode))[b,m,h]=ADL(t,b,m,h);const sm=(k,x)=>{x=Math.min(1.5,x*P.gain);bands[k]+=(x-bands[k])*(x>bands[k]?AUD.a:AUD.a*.38)};sm('b',b);sm('m',m);sm('h',h)}
 
 /* Fuente de imagen o video */
 let MED=null;const okM=()=>MED&&(MED.videoWidth||MED.naturalWidth);
@@ -951,7 +959,8 @@ void main(){vec2 uv=gl_FragCoord.xy/R;float G=clamp(I*.6+B*1.1,0.,1.8);
  col=pow(max(col,0.),vec3(1.1));
  gl_FragColor=vec4(col,1.);}`;
 const GX=(()=>{const c=document.createElement('canvas'),g=c.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!g)return{run:()=>null};
- const bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const pr={};let tex=null;
+ const pr={};let tex=null;const geo=()=>{g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW)};geo();
+ c.addEventListener('webglcontextlost',e=>e.preventDefault());c.addEventListener('webglcontextrestored',()=>{for(const k in pr)delete pr[k];tex=null;geo()});
  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.warn(g.getShaderInfoLog(o));return o};
  return{run(n,f,w,h,u,src){if(!pr[n]){const p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,HDR+f));g.linkProgram(p);pr[n]=g.getProgramParameter(p,g.LINK_STATUS)?p:-1}
   const p=pr[n];if(p===-1)return null;if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.viewport(0,0,w,h);g.useProgram(p);
@@ -968,8 +977,28 @@ function glfx(n,f,dt,M,so){const w=cv.width,h=cv.height;GPH[n]=(GPH[n]||0)+(dt||
  if(r){cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.clearRect(0,0,w,h);cx.drawImage(r,0,0,w,h)}}
 const lava=(t,dt)=>glfx('cel',FCEL,dt,0),iso=(t,dt)=>glfx('cel',FCEL,dt,1),glt=(t,dt)=>glfx('glt',FGLT,dt,0,1),est=(t,dt)=>glfx('str',FSTR,dt,0,1);
 
-const SCN={x:est,i:iso,g:glt,v:lava,k:kal,s:flow,f:fire,m:mat,n:neb,u:fluid,p:psy,c:chl,l:las,b:oob,h:sch,o:osc};
-const NAMES={k:'Caleidoscopio',s:'Humo',f:'Fuego',m:'Material',n:'Nebulosa',u:'Fluido',p:'Psicodelia',c:'Chladni',l:'Láser',b:'No newtoniano',h:'Schlieren',o:'Osciloscopio',g:'Glitch',v:'Lava',i:'Isolíneas',x:'Estiramiento'};
+/* v27: cinta de Möbius y cinturones de Dirac */
+function quads(Q){Q.sort((a,b)=>a.z-b.z);cx.lineJoin='round';for(const q of Q){cx.beginPath();q.p.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.globalAlpha=.55+.45*Math.max(0,Math.min(1,(q.z+1)/2));cx.fillStyle=q.c;cx.fill();cx.strokeStyle=q.e;cx.lineWidth=Math.max(1,cv.height/700);cx.stroke()}cx.globalAlpha=1}
+const PT3=()=>{const T=(mob.T=(mob.T||0)),a=.9+Math.sin(T*.21)*.5,b=T*.33,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),S=Math.min(cv.width,cv.height)*.33*(1+bands.b*.18*P.inten);
+ return v=>{const x=v[0]*cb+v[2]*sb,z0=-v[0]*sb+v[2]*cb,y=v[1]*ca-z0*sa,z=v[1]*sa+z0*ca,f=3/(3-z);return[cv.width/2+x*S*f,cv.height/2+y*S*f,z]}};
+function mob(t,dt){const C=PAL(),n=Math.max(8,Math.min(24,P.seg|0))*8;mob.T=(mob.T||0)+dt*.001*P.speed;const pr=PT3(),Q=[],w=.34+bands.m*.14*P.inten,off=mob.T*.8;
+ cx.globalCompositeOperation='source-over';cx.clearRect(0,0,cv.width,cv.height);
+ const pt=(u,v)=>{const r=1+v*Math.cos(u/2);return pr([r*Math.cos(u),r*Math.sin(u),v*Math.sin(u/2)])};
+ for(let i=0;i<n;i++){const u=i/n*6.28319,u2=(i+1)/n*6.28319;for(let j=0;j<3;j++){const v=-w+j*w*2/3,v2=v+w*2/3,p=[pt(u,v),pt(u2,v),pt(u2,v2),pt(u,v2)];
+   Q.push({p,z:(p[0][2]+p[2][2])/2,c:C[1+(((i/n*8+off)|0)+j)%4],e:bands.h>.25?C[4]:'rgba(0,0,0,.35)'})}}
+ quads(Q)}
+function dirac(t,dt){const C=PAL();dirac.T=(dirac.T||0)+dt*.001*P.speed*(1+bands.b*.6*P.inten);mob.T=(mob.T||0)+dt*.0002;const T=dirac.T,pr=PT3(),Q=[],N=30;
+ cx.globalCompositeOperation='source-over';cx.clearRect(0,0,cv.width,cv.height);
+ const rot=(v,k,a)=>{const c=Math.cos(a),s=Math.sin(a),d=(k[0]*v[0]+k[1]*v[1]+k[2]*v[2])*(1-c);return[v[0]*c+(k[1]*v[2]-k[2]*v[1])*s+k[0]*d,v[1]*c+(k[2]*v[0]-k[0]*v[2])*s+k[1]*d,v[2]*c+(k[0]*v[1]-k[1]*v[0])*s+k[2]*d]};
+ const A=(v,s)=>rot(rot(v,[0,0,1],T),[Math.sin(Math.PI*s),0,Math.cos(Math.PI*s)],T);
+ const D=[[[1,0,0],[0,1,0]],[[-1,0,0],[0,1,0]],[[0,1,0],[0,0,1]],[[0,-1,0],[0,0,1]],[[0,0,1],[1,0,0]],[[0,0,-1],[1,0,0]]],w=.09+bands.m*.07*P.inten;
+ D.forEach(([d,q],bi)=>{let prev=null;for(let i=0;i<=N;i++){const s=i/N,r=.22+s*1.25,a=pr(A([d[0]*r+q[0]*w,d[1]*r+q[1]*w,d[2]*r+q[2]*w],s)),b=pr(A([d[0]*r-q[0]*w,d[1]*r-q[1]*w,d[2]*r-q[2]*w],s));
+   if(prev)Q.push({p:[prev[0],a,b,prev[1]],z:(a[2]+prev[1][2])/2,c:C[1+bi%4],e:'rgba(0,0,0,.3)'});prev=[a,b]}});
+ const h=.2+bands.h*.08,V=[];for(let i=0;i<8;i++)V.push(pr(A([i&1?h:-h,i&2?h:-h,i&4?h:-h],0)));
+ [[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]].forEach((f,i)=>{const p=f.map(k=>V[k]);Q.push({p,z:p.reduce((z,v)=>z+v[2],0)/4,c:i&1?C[4]:C[2],e:C[4]})});
+ quads(Q)}
+const SCN={r:mob,z:dirac,x:est,i:iso,g:glt,v:lava,k:kal,s:flow,f:fire,m:mat,n:neb,u:fluid,p:psy,c:chl,l:las,b:oob,h:sch,o:osc};
+const NAMES={k:'Caleidoscopio',s:'Humo',f:'Fuego',m:'Material',n:'Nebulosa',u:'Fluido',p:'Psicodelia',c:'Chladni',l:'Láser',b:'No newtoniano',h:'Schlieren',o:'Osciloscopio',g:'Glitch',v:'Lava',i:'Isolíneas',x:'Estiramiento',r:'Cinta de Möbius',z:'Cinturones de Dirac'};
 let LOCK=(()=>{try{return localStorage.getItem('morf.lock')!=='0'}catch(e){return true}})(),AVLOG=[],AVT={};
 function logAv(t){const d=new Date();AVLOG.unshift(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' '+t);AVLOG.length=Math.min(AVLOG.length,10);const e=document.getElementById('avlog');if(e)e.textContent=AVLOG.length?'Registro: '+AVLOG.join(' · '):''}
 function avisa(t,k){const n=Date.now();k=k||t;if(AVT[k]&&n-AVT[k]<60000)return;AVT[k]=n;logAv(t);try{aviso(t);clearTimeout(avisa.t);avisa.t=setTimeout(()=>aviso(''),7000)}catch(e){}}
@@ -992,8 +1021,8 @@ function spsFor(i){return SPC[i]||(SPC[i]=PALS[i].c.map(sprite))}
 function runLayer(k,t,dt){const kb=k[0],po=k.length>2?+k.slice(2):-1,L=LY[kb];let c=LC[k];if(!c){const e=document.createElement('canvas');c=LC[k]={c:e,x:e.getContext('2d')}}
  const sc=MQ.q===1?1:Math.min(1,(RES[kb]||1)*DETM)*(MQ.q===.75?1:LSF),W=Math.max(2,Math.round(MC.width*sc)),H=Math.max(2,Math.round(MC.height*sc));if(c.c.width!==W||c.c.height!==H){c.c.width=W;c.c.height=H}
  const sv=[P.speed,P.inten,P.seg,P.custom,SP];cv=c.c;cx=c.x;P.speed=L.sp*(REV?-1:1);P.inten=L.i*(1+P.ib*1.2+PULSE*.8);P.seg=Math.min(24,L.g+SYMUP);if(GEN)gmodLayer();{const pi=po>=0?po:L.pal;if(pi>=0&&PALS[pi]){P.custom=PALS[pi].c;SP=spsFor(pi)}}
- try{SCN[kb](t,dt)}finally{cv=MC;cx=MX;[P.speed,P.inten,P.seg,P.custom,SP]=sv}}
-function render(t,dt){let act=MAP.on?[...new Set(MAP.s.flatMap(s=>[lkey(s.src,s.pal),...(s.ex||[]).map(e=>lkey(e.src,e.pal))]))].slice(0,16):ORDER;const w=MC.width,h=MC.height,AB=act.map(k=>k[0]);HIDEM=ALTM&&AB.includes('m')&&AB.some(k=>k==='g'||k==='x');if(HIDEM)act=[...act].sort((a,b)=>(b[0]==='m')-(a[0]==='m'));const CNT={};if(MAP.on){act.forEach(k=>CNT[k[0]]=(CNT[k[0]]||0)+1);if((FRN=(FRN+1)%180)===0)for(const k in LC)if(k.length>2&&!act.includes(k))delete LC[k]}
+ try{SCN[kb](t,dt)}catch(err){logAv('Falló '+NAMES[kb]+'; los demás siguen')}finally{cv=MC;cx=MX;[P.speed,P.inten,P.seg,P.custom,SP]=sv}}
+function render(t,dt){let act=MAP.on?[...new Set(MAP.s.flatMap(s=>[lkey(s.src,s.pal),...(s.ex||[]).map(e=>lkey(e.src,e.pal))]))].slice(0,24):ORDER;const w=MC.width,h=MC.height,AB=act.map(k=>k[0]);HIDEM=ALTM&&AB.includes('m')&&AB.some(k=>k==='g'||k==='x');if(HIDEM)act=[...act].sort((a,b)=>(b[0]==='m')-(a[0]==='m'));const CNT={};if(MAP.on){act.forEach(k=>CNT[k[0]]=(CNT[k[0]]||0)+1);if((FRN=(FRN+1)%180)===0)for(const k in LC)if(k.length>2&&!act.includes(k))delete LC[k]}
  LSF=act.length<=2?1:act.length<=4?.8:.65;mdTick(dt);gmTick();if(!FRZ)for(const k of act)if(MAP.on||LY[k].op>.02)runLayer(k,t,MAP.on?dt/(CNT[k[0]]||1):dt);
  MX.globalCompositeOperation='source-over';MX.globalAlpha=1;bgFill(w,h);
  if(MAP.on)mapDraw(w,h);else act.forEach((k,i)=>{if(HIDEM&&k==='m')return;const L=LY[k],z=L.z;MX.globalCompositeOperation=L.bl;MX.globalAlpha=L.op;if(LC[k])tileDraw(LC[k].c,t,L,w,h)});
@@ -1005,7 +1034,7 @@ function ui(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('a
  lst.forEach(k=>{const b=document.createElement('button');b.textContent=NAMES[k];if(k===SEL)b.classList.add('on');b.onclick=()=>{SEL=k;ui()};ls.append(b)});
  const L=LY[SEL];P.scene=SEL;KEYS.forEach(([id,key])=>{const e=$('#'+id);e.value=L[key];e.nextElementSibling.textContent=(+L[key]).toFixed(key==='g'?0:2)});
  $('#lbl').value=L.bl;$('#lpal').value=L.pal;$('#kopts').hidden=SEL!=='k';$('#oopts').hidden=SEL!=='o';$('#bopts').hidden=SEL!=='b'}
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s,i=ORDER.indexOf(k);if(i>=0){if(ORDER.length>1){ORDER.splice(i,1);if(SEL===k)SEL=ORDER[0]}}else{if(ORDER.length>=6){$('#lnote').textContent='Máximo 6 capas a la vez; quita una para sumar otra.';return}ORDER.push(k);if(ORDER.length>1)LY[k].op=Math.min(LY[k].op,.7);SEL=k;$('#lnote').textContent='Toca para sumar o quitar efectos (hasta 6 a la vez).'}ui()});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s,i=ORDER.indexOf(k);if(i>=0){if(ORDER.length>1){ORDER.splice(i,1);if(SEL===k)SEL=ORDER[0]}}else{if(ORDER.length>=18){return}ORDER.push(k);if(ORDER.length>1)LY[k].op=Math.min(LY[k].op,.7);SEL=k;$('#lnote').textContent='Toca para sumar o quitar efectos (puedes usar todos; con más de 4 puede ir lenta).'}ui()});
 KEYS.forEach(([id,key])=>{const e=$('#'+id);e.oninput=()=>{LY[SEL][key]=+e.value;e.nextElementSibling.textContent=(+e.value).toFixed(key==='g'?0:2)}});
 $('#lbl').onchange=e=>LY[SEL].bl=e.target.value;$('#lpal').onchange=e=>LY[SEL].pal=+e.target.value;
 $('#lcen').onclick=()=>{PICK=true;$('#lcen').setAttribute('aria-pressed',true)};
@@ -1051,7 +1080,7 @@ function renderMS(){const el=$('#mslist');el.innerHTML='';
    row('1fr auto auto',si,txt('Puntos: '+s.p.length+(ld?' · se dibuja con «'+ld.n+'»':GRP.GM.has(s)?' · lleva a '+(GRP.GM.get(s).length-1)+' unida(s)':'')),btn('+ punto',()=>{addPt(s);saveM();renderMS()},s.p.length>=16),btn('− punto',()=>{delPt(s);saveM();renderMS()},s.p.length<=3)),
    row('1fr',si,btn('Quitar superficie',()=>{MAP.s.splice(si,1);redo()})))});
  const n=new Set(MAP.s.flatMap(s=>[lkey(s.src,s.pal),...(s.ex||[]).map(e=>lkey(e.src,e.pal))])).size;
- if(n>16){const w=document.createElement('p');w.className='note';w.textContent='Hay '+n+' combinaciones distintas de efecto y color; solo se dibujan 16. Repite alguna para verlas todas.';el.prepend(w)}}
+ if(n>24){const w=document.createElement('p');w.className='note';w.textContent='Hay '+n+' combinaciones distintas de efecto y color; solo se dibujan 24. Repite alguna para verlas todas.';el.prepend(w)}}
 $('#mpon').onclick=e=>{MAP.on=!MAP.on;e.target.setAttribute('aria-pressed',MAP.on);if(MAP.on&&!MAP.s.length)addS('q');ui();size();if(MAP.on)avisa('El mapeo puede bajar la calidad o la fluidez y, con micrófono, reaccionar con retraso.','mapav')};
 $('#mped').onclick=e=>{MAP.edit=!MAP.edit;e.target.setAttribute('aria-pressed',MAP.edit)};
 document.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>addS(b.dataset.ms));
@@ -1064,7 +1093,7 @@ stg.addEventListener('pointermove',e=>{if(!DR)return;const[X,Y]=stp(e);MAP.s[DR.
 stg.addEventListener('pointerup',()=>{if(DR){DR=null;saveM()}});
 
 const jget=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return d}};
-const MQ=jget('morf.mq',{q:1});const V=new Map();let OLAST='';
+const MQ=jget('morf.mq',{q:1});let AUD={a:.75,f30:false};const V=new Map();let OLAST='';
 const ONM={dn:'Oct −',up:'Oct +',ok:'Perilla de octava',rk:'Perilla de raíz',vol:'Volumen',cut:'Brillo',vib:'Vibrato',att:'Ataque',rel:'Liberación',dur:'Duración',play:'Tocar',rev:'Inversa',pp:'Ida y vuelta',strip:'Tira',panic:'Silenciar'};
 /* Oramics: dibujar tiras que se leen como sonido (táctil) */
 const OS=[0,1,2,3].map(()=>new Float32Array(256).fill(-1));let OST=0,OQ=false,OL=null;
@@ -1209,7 +1238,7 @@ function midiMsg(e){monLog(e.data);const[s,c,v]=e.data,t=s&240,ch=s&15;
 /* Rendimiento: resolución por efecto, escala según capas activas y calidad automática */
 let LSF=1,FR=0,FT=0,LOW=0,AUTOQ=true;let DETM=1.4,SMQ=true,GRN=.08,FXV=false,MEDU=null,HIDEM=false,ALTM=true;const RES={n:.5,l:.6,u:.8,c:.75,v:.6,g:.6,i:.6,x:.7};
 function setQ(q){P.q=q;document.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('on',+x.dataset.q===q));size()}
-function perf(t){FR++;if(!FT)FT=t;if(t-FT>=1000){const fps=FR*1000/(t-FT),tgt=P.eco?30:60;FR=0;FT=t;$('#fps').textContent='Fotogramas por segundo: '+Math.round(fps)+' · calidad '+Math.round(P.q*100)+'%';
+function perf(t){FR++;if(!FT)FT=t;if(t-FT>=1000){const fps=FR*1000/(t-FT),tgt=(P.eco||AUD.f30)?30:60;FR=0;FT=t;$('#fps').textContent='Fotogramas por segundo: '+Math.round(fps)+' · calidad '+Math.round(P.q*100)+'%';
   if(AUTOQ&&fps<tgt*.7){if(++LOW>=2){LOW=0;if(LOCK)avisa('Va lenta ('+Math.round(fps)+' fps). No cambié nada; si quieres, baja la calidad en Ajustes.','lento');else if(P.q>.5){setQ(P.q>.75?.75:.5);AQD=1;$('#fps').textContent+=' (bajó sola para ir más fluido)'}}}else LOW=0}}
 $('#autoq').onclick=e=>{AUTOQ=!AUTOQ;e.target.setAttribute('aria-pressed',AUTOQ)};
 
@@ -1291,7 +1320,7 @@ $('#mhide').onclick=()=>mpn.hidden=true;
 $('#mopen').onclick=()=>{$('#sheet').hidden=true;$('#menu').setAttribute('aria-pressed',false);$('#ora').hidden=true;mpn.hidden=false;if(!MAP.on)$('#mpon').click()};
 
 /* Sin conexión y actualizaciones */
-const APP_VERSION='Morf v26 · 2026-12-27';let OFFREADY=false;
+const APP_VERSION='Morf v27 · 2026-12-30';let OFFREADY=false;
 function offSet(t){$('#offst').textContent=t}
 function offTxt(){return 'Versión '+APP_VERSION+' · '+(navigator.onLine?'en línea':'sin conexión')+(OFFREADY?' · modo sin conexión listo ✔':'')}
 async function offInit(){
@@ -1488,9 +1517,9 @@ renderLib();
 let last=0,lastDraw=0;
 function frame(t){requestAnimationFrame(frame);draw(t)}
 let AONLY=false,VONLY=false,IDL=0,LOUD=0,SIL=false,AQD=0,BAT=(()=>{try{return localStorage.getItem('rzbat')!=='0'}catch(e){return true}})();
-function draw(t){if(AONLY||VONLY||(document.hidden&&!PIP))return;fxvSync();if(t-lastDraw<(P.eco||IDL?33:12))return;const dt=Math.min(50,t-last||16);last=t;lastDraw=t;readAudio(t);{const lv=(bands.b||0)+(bands.m||0)+(bands.h||0);if(lv>.03||GEN||MAP.on){LOUD=t;IDL=0}else if(t-LOUD>3000&&BAT&&!LOCK)IDL=1;SIL=t-LOUD>3000}
+function draw(t){if(AONLY||VONLY||(document.hidden&&!PIP))return;fxvSync();if(t-lastDraw<(P.eco||IDL||AUD.f30?32:12))return;const dt=Math.min(50,t-last||16);last=t;lastDraw=t;readAudio(t);{const lv=(bands.b||0)+(bands.m||0)+(bands.h||0);if(lv>.03||GEN||MAP.on){LOUD=t;IDL=0}else if(t-LOUD>3000&&BAT&&!LOCK)IDL=1;SIL=t-LOUD>3000}
  CUR=EV;EV=[];render(t,dt);if(!document.hidden)perf(t);mapEd();vu()}
-function size(){orient();if((document.hidden&&(PIP||PIPV))||MC.clientWidth<8||MC.clientHeight<8)return;const s=(MAP.on&&MQ.q===1?1:P.q)*Math.min(devicePixelRatio||1,2);MC.width=Math.max(2,Math.round(MC.clientWidth*s));MC.height=Math.max(2,Math.round(MC.clientHeight*s))}
+function size(){orient();if((document.hidden&&(PIP||PIPV))||MC.clientWidth<8||MC.clientHeight<8)return;const s=(MQ.q===1?1:P.q)*Math.min(devicePixelRatio||1,2);MC.width=Math.max(2,Math.round(MC.clientWidth*s));MC.height=Math.max(2,Math.round(MC.clientHeight*s))}
 new ResizeObserver(size).observe(MC);requestAnimationFrame(frame);setInterval(()=>{if(PIP&&document.hidden)draw(performance.now())},33);
 
 /* Controles */
@@ -1642,7 +1671,7 @@ function msMeta(f){try{navigator.mediaSession.metadata=new MediaMetadata({title:
 let PIPV=false;const VM={big:'fx',fl:'fx',ov:true,oo:.7};try{Object.assign(VM,JSON.parse(localStorage.getItem('rzvm')||'{}'))}catch(e){}
 const hasVid=()=>$('#au').videoWidth>0;
 function vmSave(){try{localStorage.setItem('rzvm',JSON.stringify(VM))}catch(e){}}
-function applyView(){const a=$('#au');FXV=!!VM.fxv&&hasVid();const big=VM.big==='video'&&hasVid()&&!FXV;document.body.classList.toggle('bigv',big);a.controls=!big;VONLY=big&&!PIP&&VM.ov===false;
+function applyView(){const a=$('#au');FXV=!!VM.fxv&&hasVid();const big=VM.big==='video'&&hasVid()&&!FXV;if(big&&a.parentNode!==document.body){const play=!a.paused,home=document.createComment('au');a.before(home);applyView.home=home;document.body.append(a);if(play)a.play().catch(()=>{})}else if(!big&&applyView.home&&a.parentNode===document.body){const play=!a.paused;applyView.home.replaceWith(a);applyView.home=null;if(play)a.play().catch(()=>{})}document.body.classList.toggle('bigv',big);a.controls=!big;VONLY=big&&!PIP&&VM.ov===false;
  document.querySelectorAll('[data-vb]').forEach(b=>b.classList.toggle('on',b.dataset.vb===VM.big));
  document.querySelectorAll('[data-vf]').forEach(b=>b.classList.toggle('on',b.dataset.vf===VM.fl));
  $('#plfxv').setAttribute('aria-pressed',!!VM.fxv);const o=!!(PIP||PIPV);$('#pip').setAttribute('aria-pressed',o);$('#plfl').setAttribute('aria-pressed',o);$('#plfl').textContent=o?'Cerrar ventana flotante':'Abrir ventana flotante';
@@ -1748,7 +1777,7 @@ const MORF=(()=>{
   cv0.onclick=()=>{clearTimeout(tm);paso()};cv0.hidden=false;paso()}
  arranque();
  /* copia de seguridad */
- const FIJAS=new Set(['morf.mr','morf.ox','morf.mq','morf.v26','vors','vorm','morf.lic','morf.rd','vui','vg','vlib','vcfg','vdev','vfn','vm','vmm','vmn','vn','vo','vp','vb','morf.safe']);
+ const FIJAS=new Set(['morf.aud','morf.mr','morf.ox','morf.mq','morf.v26','vors','vorm','morf.lic','morf.rd','vui','vg','vlib','vcfg','vdev','vfn','vm','vmm','vmn','vn','vo','vp','vb','morf.safe']);
  const OK=k=>typeof k==='string'&&(FIJAS.has(k)||/^rz(bl|bat|def|or|vm|cal|mini)$/.test(k)||/^rzext\.[A-Za-z0-9_.-]{1,40}$/.test(k));
  const dlb=(blob,name)=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
  const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())};
@@ -1994,6 +2023,17 @@ $('#oclose').addEventListener('click',ovPanic);$('#ohide').addEventListener('cli
 new MutationObserver(()=>{if($('#ora').hidden)ovPanic()}).observe($('#ora'),{attributes:true,attributeFilter:['hidden']});
 Object.assign(FNT,{fxNext:'Efecto siguiente',fxPrev:'Efecto anterior',tap:'Marcar tempo (tap)'});
 {const _po=padOn;padOn=function(sl,vel){_po(sl,vel);const fn=FN[sl];if(fn==='fxNext')cycleFx(1);else if(fn==='fxPrev')cycleFx(-1);else if(fn==='tap')mrTap()}}
+
+/* v27: el retraso lo fija el usuario y no cambia solo */
+AUD=jget('morf.aud',{d:0,a:.75,auto:false,f30:false});const audSave=()=>jset('morf.aud',AUD);
+function audUi(){const e=$('#adel');e.value=AUD.d;e.nextElementSibling.textContent=AUD.d;const a=$('#atk');a.value=AUD.a;a.nextElementSibling.textContent=AUD.a;$('#aoauto').setAttribute('aria-pressed',AUD.auto);$('#f30').setAttribute('aria-pressed',AUD.f30)}
+AOAUTO=AUD.auto;ADLY=AUD.d;
+$('#adel').oninput=e=>{ADLY=AUD.d=+e.target.value;AOAUTO=AUD.auto=false;audSave();audUi()};
+$('#atk').oninput=e=>{AUD.a=+e.target.value;audSave();audUi()};
+$('#aoauto').onclick=()=>{AOAUTO=AUD.auto=!AUD.auto;audSave();audUi();if(AOAUTO)autoAudio()};
+document.querySelectorAll('[data-ap]').forEach(b=>b.addEventListener('click',()=>{AUD.d=ADLY;AUD.auto=false;audSave();audUi()}));
+$('#f30').onclick=()=>{AUD.f30=!AUD.f30;audSave();audUi()};
+audUi();
 renderFn();oxUi();mrUi();mqUi();renderMS();
 /* una sola vez al actualizar: si las teclas estaban en «nada», pasan a tocar notas */
 try{if(!localStorage.getItem('morf.v26')){localStorage.setItem('morf.v26','1');if(ORS.mm==='off'){ORS.mm='nt';oraSave()}}}catch(e){}
